@@ -31,6 +31,9 @@
             x-on:click.outside="close(false)"
             x-on:focusout="leave($event)"
             x-on:keydown.escape="if (open) { $event.preventDefault(); $event.stopPropagation(); close() }"
+            {{-- Inside a Filament dropdown, such as the table filters, Filament catches Escape
+                first and asks its content through this event; cancelling it keeps that panel open. --}}
+            x-on:dropdown-escape="if (open) { $event.preventDefault(); $event.stopPropagation(); close() }"
         @endif
     >
         <span hidden data-tree-config="{{ json_encode($configuration) }}"></span>

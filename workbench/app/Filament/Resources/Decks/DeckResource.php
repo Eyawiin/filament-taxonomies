@@ -4,6 +4,7 @@ namespace Workbench\App\Filament\Resources\Decks;
 
 use Eyawiin\FilamentTaxonomies\Forms\TaxonomySelect;
 use Eyawiin\FilamentTaxonomies\Models\Taxonomy;
+use Eyawiin\FilamentTaxonomies\Tables\Filters\TaxonomyFilter;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -48,6 +49,12 @@ class DeckResource extends Resource
     public static function table(Table $table): Table
     {
         return $table->columns([TextColumn::make('name')->searchable(), TextColumn::make('updated_at')->dateTime()])
+            ->filters([
+                TaxonomyFilter::make('themes'),
+                TaxonomyFilter::make('brands'),
+                // Hidden until `composer demo:large` has created the taxonomy.
+                TaxonomyFilter::make('catalog')->taxonomy(LargeDemoTaxonomyFactory::SLUG),
+            ])
             ->recordActions([EditAction::make()]);
     }
 

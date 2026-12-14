@@ -503,6 +503,55 @@ modal with defaults and does not load existing assignments; pass
 `->fillForm(fn (Model $record): array => $record->attributesToArray())` to show
 them, as resource edit actions do.
 
+## Filtering tables by terms
+
+`TaxonomyFilter` filters a table by the terms of one taxonomy, with the same
+tree or dropdown as the field. The filter name is the taxonomy slug unless you
+pass a taxonomy, and the taxonomy name is the default label:
+
+```php
+use Eyawiin\FilamentTaxonomies\Tables\Filters\TaxonomyFilter;
+
+public static function table(Table $table): Table
+{
+    return $table
+        ->columns([/* ... */])
+        ->filters([
+            TaxonomyFilter::make('themes'),
+            TaxonomyFilter::make('brand')->taxonomy('brands')->label('Brand'),
+        ]);
+}
+```
+
+Choosing **Disney** lists every deck assigned to Disney or to a term below it,
+such as Lilo & Stitch. Several chosen terms match decks with any of them. The
+indicator names the chosen terms, for example *Themes: Disney, Wolves*; a name
+that occurs more than once in the taxonomy is shown with its parent, as in
+*Brand: Rider Back › Red*.
+
+```php
+TaxonomyFilter::make('themes')->includeDescendants(false); // Only exact assignments.
+TaxonomyFilter::make('themes')->matchAll();                // Every chosen term, or a term below each.
+TaxonomyFilter::make('themes')->default([$disney]);        // Preselected terms, as models or IDs.
+TaxonomyFilter::make('themes')->dropdown();                // Also tree(), lazyLoading(), lazyLoadingThreshold().
+```
+
+Layout and loading follow the field: up to 100 visible terms the filter shows
+the inline checkbox tree, larger taxonomies the searchable dropdown that loads
+on demand (see [Layout and loading](#layout-and-loading)). Configure every
+filter at once with `TaxonomyFilter::configureUsing()`.
+
+The table's model must use `HasTaxonomies`. The filter applies
+`whereHasTaxonomyTerms()` or `whereHasAllTaxonomyTerms()` from
+[Filtering owners by terms](#filtering-owners-by-terms); a custom `->query()`
+replaces that and receives the raw IDs in `$data['terms']`, which
+`$filter->getSelectedTermIds()` reduces to visible terms. Filtering only reads
+assignments, so every visible term can be chosen and `canAssignUsing()` or
+`disableTermWhen()` do not apply; global scopes still hide terms. Unknown,
+hidden or malformed values, for example from an old bookmarked URL, are ignored
+instead of filtering by nothing. When the taxonomy is missing or hidden, the
+filter disappears instead of breaking the table.
+
 ## Authorization and visibility
 
 Taxonomy CRUD keeps Filament's standard policy abilities. Listing requires
@@ -697,7 +746,9 @@ workbench and seeds a small collection of playing-card decks: **Themes** (for
 example Pop culture › Disney › Lilo & Stitch) and **Brands** (for example
 Bicycle › Rider Back › Red), each with 12 terms across three levels, plus four
 Decks such as **Bicycle Lilo & Stitch**. Open `/admin/decks` to create/edit Decks
-and try multiple Themes and a single Brand. Re-running adds missing fixture
+and try multiple Themes and a single Brand. The deck list has a filter for each
+taxonomy: choose Disney under **Themes** to list the Lilo & Stitch and Lion King
+decks. Re-running adds missing fixture
 entries and preserves existing names and Deck assignments. It does not reset the
 database.
 
@@ -751,7 +802,8 @@ labels and long labels. It adds three Decks: **Playground: 25 levels**,
 **Playground: 90 selections**, and **Playground: empty selection**. Open
 `/admin/decks`, edit one of these Decks, and use its **Large catalog** field.
 Existing names and assignments are preserved when you rerun the command. This
-field appears only after the large fixture exists.
+field, and the **Large catalog** filter of the deck list, appear only after the
+large fixture exists.
 
 With 534 terms the field and **Manage Terms** load on demand. Expand branches,
 search **Standard edition** to compare identical names by their paths, or **Deep level 25**

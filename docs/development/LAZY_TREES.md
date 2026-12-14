@@ -87,3 +87,23 @@ Server side, the full parent configuration of 1,000 terms is 103 KB, while the
 on-demand root page is about 1 KB and a search about 4 ms. The earlier numbers
 in F6_ACCEPTANCE.md came from a different machine and are not directly
 comparable. Human screen-reader acceptance is still open.
+
+## Table filter (2026-11-13)
+
+`TaxonomyFilter` is a Filament table filter around the internal
+`TaxonomyFilterField`, a `TaxonomyTreeField` in which every visible term is
+selectable and nothing is saved. The field shares the filter's outline, so a
+table request reads the taxonomy once for the field, the query and the
+indicator. Filament keeps the filter form as the `tableFiltersForm` schema, so
+the on-demand endpoints work there through `callSchemaComponentMethod` like in
+resource forms. Filter state is sanitized against the visible outline before
+the owner scopes run: stale or tampered IDs drop out instead of matching
+nothing, and a filter whose taxonomy is missing or hidden is hidden itself.
+
+The browser test found one interaction bug. Filament dropdowns, such as the
+filter panel, catch Escape in the capture phase, ask the focused content with a
+cancelable `dropdown-escape` event and then stop the keydown. The field's own
+Escape handler therefore never ran, and Escape in an open term dropdown closed
+the whole filter panel. The dropdown layout now cancels `dropdown-escape` while
+its popup is open, closes the popup and returns focus to its trigger; a second
+Escape closes Filament's panel as before.

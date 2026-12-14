@@ -38,6 +38,7 @@ foreach ([$archive, $composerArchive] as $candidate) {
         'src/Concerns/HasTaxonomies.php', 'src/Services/TaxonomyAssignmentService.php',
         'src/Forms/TaxonomySelect.php', 'src/Forms/TaxonomySelectionRule.php',
         'src/Forms/TaxonomyTreeField.php', 'src/Support/TaxonomyOutline.php', 'src/Support/ManagedTermTree.php',
+        'src/Forms/TaxonomyFilterField.php', 'src/Tables/Filters/TaxonomyFilter.php',
         'resources/lang/en/assignment-tree.php',
         'resources/views/forms/term-tree-field.blade.php',
         'resources/views/forms/term-tree/tree.blade.php',
