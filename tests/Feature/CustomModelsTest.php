@@ -20,32 +20,32 @@ beforeEach(function (): void {
 });
 
 it('uses the configured models for relations, managed writes and trees', function (): void {
-    $taxonomy = CustomTaxonomy::create(['name' => 'Card sets', 'slug' => 'card-sets']);
+    $taxonomy = CustomTaxonomy::create(['name' => 'Themes', 'slug' => 'themes']);
     $service = app(TaxonomyTreeService::class);
-    $pokemon = $service->createTerm($taxonomy, 'Pokémon', 'pokemon');
-    $baseSet = $service->createTerm($taxonomy, 'Base Set', 'base-set', $pokemon);
+    $disney = $service->createTerm($taxonomy, 'Disney', 'disney');
+    $liloAndStitch = $service->createTerm($taxonomy, 'Lilo & Stitch', 'lilo-and-stitch', $disney);
 
-    expect($pokemon)->toBeInstanceOf(CustomTaxonomyTerm::class)
-        ->and($baseSet->parent)->toBeInstanceOf(CustomTaxonomyTerm::class)
-        ->and($pokemon->children->first())->toBeInstanceOf(CustomTaxonomyTerm::class)
-        ->and($baseSet->taxonomy)->toBeInstanceOf(CustomTaxonomy::class)
+    expect($disney)->toBeInstanceOf(CustomTaxonomyTerm::class)
+        ->and($liloAndStitch->parent)->toBeInstanceOf(CustomTaxonomyTerm::class)
+        ->and($disney->children->first())->toBeInstanceOf(CustomTaxonomyTerm::class)
+        ->and($liloAndStitch->taxonomy)->toBeInstanceOf(CustomTaxonomy::class)
         ->and($taxonomy->terms()->first())->toBeInstanceOf(CustomTaxonomyTerm::class)
         ->and($service->getTree($taxonomy)[0]['term'])->toBeInstanceOf(CustomTaxonomyTerm::class);
 });
 
 it('returns configured models from owner assignments and taxonomy references', function (): void {
-    $taxonomy = CustomTaxonomy::create(['name' => 'Card sets', 'slug' => 'card-sets']);
-    $term = app(TaxonomyTreeService::class)->createTerm($taxonomy, 'Pokémon', 'pokemon');
+    $taxonomy = CustomTaxonomy::create(['name' => 'Themes', 'slug' => 'themes']);
+    $term = app(TaxonomyTreeService::class)->createTerm($taxonomy, 'Disney', 'disney');
     $deck = Deck::create(['name' => 'Starter deck']);
-    $deck->attachTaxonomyTerms('card-sets', [$term->id]);
+    $deck->attachTaxonomyTerms('themes', [$term->id]);
 
     expect($deck->taxonomyTerms->first())->toBeInstanceOf(CustomTaxonomyTerm::class)
-        ->and(app(TaxonomyAssignmentService::class)->resolveTaxonomy('card-sets'))->toBeInstanceOf(CustomTaxonomy::class);
+        ->and(app(TaxonomyAssignmentService::class)->resolveTaxonomy('themes'))->toBeInstanceOf(CustomTaxonomy::class);
 });
 
 it('manages the configured taxonomy model in the resource', function (): void {
     $taxonomies = collect([
-        CustomTaxonomy::create(['name' => 'Card sets', 'slug' => 'card-sets']),
+        CustomTaxonomy::create(['name' => 'Themes', 'slug' => 'themes']),
         CustomTaxonomy::create(['name' => 'Conditions', 'slug' => 'conditions']),
     ]);
 
