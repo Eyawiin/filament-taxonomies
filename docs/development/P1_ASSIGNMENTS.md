@@ -3,6 +3,10 @@
 Implemented and reviewed on 2026-10-04, based on the foundation through `85088b4`.
 See [usage and upgrade instructions](../../README.md#assigning-terms-to-eloquent-models).
 
+> Status on 2026-11-13: committed in `c366c23` and pushed to 5.x, where the GitHub
+> CI matrix passes. Notes below about uncommitted or unpushed changes and missing
+> remote CI describe the state during the review.
+
 ## Design and reused boundaries
 
 `HasTaxonomies` is an Eloquent trait, not a Filament field. `taxonomyTerms` is a

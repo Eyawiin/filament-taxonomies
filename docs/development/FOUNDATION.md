@@ -2,7 +2,7 @@
 
 Decision date: 2026-10-01. Reviewed source baseline: `5.x`, `2ec2cea`.
 
-This contributor document records F0's decisions and executable reproductions. **F1 implements the management permission and query visibility contract. F2 implements coordinated hierarchy writes, verified on MySQL 8.4/InnoDB. F3 implements scoped slug validation and controlled mutation feedback. F4 implements the internal parent field lifecycle; F5 makes distribution and verification portable. A human screen-reader session and the new remote CI run remain F6 acceptance checks.** F6 local measurements, import diagnostics, verification and remaining gates are recorded in [F6 acceptance](F6_ACCEPTANCE.md). The behavior and test status below distinguish completed and pending contracts. The local, gitignored `ROADMAP.md` holds the complete implementation sequence.
+This contributor document records F0's decisions and executable reproductions. **F1 implements the management permission and query visibility contract. F2 implements coordinated hierarchy writes, verified on MySQL 8.4/InnoDB. F3 implements scoped slug validation and controlled mutation feedback. F4 implements the internal parent field lifecycle; F5 makes distribution and verification portable. A human screen-reader session remains the open F6 acceptance check; the remote CI matrix passed on 2026-11-13.** F6 local measurements, import diagnostics, verification and remaining gates are recorded in [F6 acceptance](F6_ACCEPTANCE.md). The behavior and test status below distinguish completed and pending contracts. The local, gitignored `ROADMAP.md` holds the complete implementation sequence.
 
 ## F0 implementation plan
 

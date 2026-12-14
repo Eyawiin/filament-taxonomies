@@ -218,13 +218,17 @@ The final PHP/static/style and fresh-consumer gates ran after all review fixes.
 - [ ] Actual NVDA/Firefox or VoiceOver/Safari session using the
   [human checklist](../../tests-browser/README.md), with versions/findings/fixes
   recorded. Chromium, axe and AX snapshots cannot close this item.
-- [ ] After publication is authorized, inspect the new GitHub matrix on the accepted
+- [x] After publication is authorized, inspect the new GitHub matrix on the accepted
   commit: lowest/stable dependencies, PHP 8.2 and native Windows included.
   Local WSL testing and workflow linting do not establish that evidence.
+  Closed on 2026-11-13: every workflow passed for `e60d412`, including all 20 test
+  jobs on Ubuntu and native Windows with PHP 8.2–8.4, Laravel 12 and 13, and lowest
+  and stable dependencies. PHP 8.2 runs with Laravel 12 only, because Laravel 13
+  requires PHP 8.3. Laravel 11 support was dropped in `8997799`.
 
-F4/F5 and checkpoint 6a606cb are three existing unpushed commits. Subsequent
-review corrections remain uncommitted. P1 assignment/public-field work remains behind F6 acceptance
-unless the user explicitly changes its scope.
+Status on 2026-11-13: F4/F5, checkpoint 6a606cb and the review corrections are
+committed and pushed to 5.x, followed by the P1 assignment and P2 field work.
+Only the screen-reader session above remains open.
 
 
 ## Whole-foundation review follow-up

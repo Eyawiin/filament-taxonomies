@@ -2,7 +2,9 @@
 
 > The picker and tree UIs described in this record were replaced on 2026-11-12;
 > see [LAZY_TREES.md](LAZY_TREES.md). The field's backend contracts below still
-> apply.
+> apply. Everything recorded here has since been committed and pushed to 5.x;
+> notes below about uncommitted changes or a pending visual review describe the
+> state at the time.
 
 ## Implementation plan and review decisions
 
